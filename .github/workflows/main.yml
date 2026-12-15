@@ -38,7 +38,7 @@ jobs:
       - name: Increment version
         id: increment_version
         run: |
-          NEW_VERSION=$(echo ${{ env.CURRENT_VERSION }} | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
+          NEW_VERSION=$(echo "${CURRENT_VERSION#v}" | awk -F. '{printf "%d.%d.%d", $1, $2, $3+1}')
           echo "NEW_VERSION=$NEW_VERSION" >> $GITHUB_ENV
           echo "NEW_VERSION=$NEW_VERSION" >> $GITHUB_OUTPUT
           echo "New version: $NEW_VERSION"
